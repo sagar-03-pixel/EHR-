@@ -3,6 +3,7 @@ from flask import Flask, redirect, url_for
 from flask_login import current_user
 from config import config
 from extensions import db, login_manager, csrf
+from flask_cors import CORS
 import click
 
 def create_app(config_name=None):
@@ -11,6 +12,7 @@ def create_app(config_name=None):
 
     app = Flask(__name__)
     app.config.from_object(config[config_name])
+    CORS(app, supports_credentials=True)
 
     # Initialize Extensions
     db.init_app(app)
@@ -31,6 +33,9 @@ def create_app(config_name=None):
     from routes.medical_record import record_bp
     from routes.ai import ai_bp
     from routes.analytics import analytics_bp
+    from routes.api import api_bp
+
+
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_bp)
@@ -39,6 +44,10 @@ def create_app(config_name=None):
     app.register_blueprint(record_bp)
     app.register_blueprint(ai_bp)
     app.register_blueprint(analytics_bp)
+    app.register_blueprint(api_bp)
+
+
+
 
     @app.route('/')
     def index():
