@@ -150,3 +150,274 @@ pytest
 4. **PDF Report Export**: Export patient medical history and AI prediction cards as formatted PDF medical reports.
 5. **REST API & JWT**: Expose token-authenticated REST API for mobile app integration.
  2983000 (Initial working version of EHR system)
+
+
+   # Aetheria EHR Frontend
+
+## 📌 Project Status
+
+**Current Status:** 🚧 **Under Development**
+
+The **Aetheria EHR Frontend** is a modern React-based Electronic Health Record (EHR) interface currently under active development. The frontend is being integrated with the existing Flask backend to provide a responsive, user-friendly healthcare management system.
+
+---
+
+# Project Overview
+
+This frontend is designed to provide different interfaces for:
+
+* System Administrator
+* Doctors
+* Healthcare Staff
+
+The application communicates with a Flask REST API and will eventually replace the server-rendered templates.
+
+---
+
+# Tech Stack
+
+* React 18
+* TypeScript
+* Vite
+* React Router
+* Tailwind CSS
+* Framer Motion
+* Chart.js
+* Lucide Icons
+* Flask REST API (Backend)
+
+---
+
+# Current Features
+
+## Authentication
+
+* Login Page
+* Signup UI
+* API-based authentication
+* Session-based login
+* Role received from backend
+
+---
+
+## Dashboard
+
+Currently implemented:
+
+* KPI Cards
+* Patient Visit Trend Chart
+* Department Distribution Chart
+* Recent Patients Table (Mock Data)
+* Upcoming Appointments (Mock Data)
+
+Backend Integration:
+
+* Total Patients ✅
+* Total Doctors ✅
+* Total Medical Records ✅
+* Total AI Predictions ✅
+
+Remaining:
+
+* Dynamic Charts
+* Dynamic Tables
+* Live Appointments
+
+---
+
+## Patients Module
+
+UI Completed
+
+Remaining:
+
+* Backend integration
+* CRUD operations
+* Search
+* Pagination
+
+---
+
+## Medical Records
+
+UI Completed
+
+Remaining:
+
+* Fetch records from Flask
+* Add/Edit/Delete records
+
+---
+
+## AI Prediction
+
+UI Completed
+
+Remaining:
+
+* Connect prediction API
+* Display prediction history
+
+---
+
+## Analytics
+
+UI Completed
+
+Remaining:
+
+* Real analytics
+* Database statistics
+* Interactive charts
+
+---
+
+## Settings
+
+UI Completed
+
+Remaining:
+
+* Update profile
+* Change password
+* Theme persistence
+
+---
+
+# Backend Integration Status
+
+| Feature             | Status      |
+| ------------------- | ----------- |
+| Login API           | ✅ Connected |
+| Dashboard API       | ✅ Connected |
+| Patient API         | ⏳ Pending   |
+| Medical Records API | ⏳ Pending   |
+| Analytics API       | ⏳ Pending   |
+| Prediction API      | ⏳ Pending   |
+| Settings API        | ⏳ Pending   |
+
+---
+
+# Current Development Progress
+
+| Module              | Progress |
+| ------------------- | -------- |
+| UI Design           | 95%      |
+| React Routing       | 100%     |
+| Authentication      | 90%      |
+| Dashboard API       | 100%     |
+| Backend Integration | 30%      |
+| CRUD Operations     | 10%      |
+| Charts Integration  | 20%      |
+| Testing             | 0%       |
+
+---
+
+# Project Structure
+
+```text
+src/
+│
+├── components/
+│   ├── layout/
+│   ├── shared/
+│
+├── context/
+│
+├── lib/
+│
+├── pages/
+│   ├── Dashboard.tsx
+│   ├── Patients.tsx
+│   ├── Records.tsx
+│   ├── Analytics.tsx
+│   ├── Login.tsx
+│   ├── Settings.tsx
+│
+├── App.tsx
+├── main.tsx
+```
+
+---
+
+# Running the Frontend
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start development server:
+
+```bash
+npm run dev
+```
+
+Frontend runs at:
+
+```text
+http://localhost:3000
+```
+
+---
+
+# Backend Requirement
+
+The frontend requires the Flask backend to be running.
+
+Backend server:
+
+```text
+http://127.0.0.1:5000
+```
+
+Example API:
+
+```text
+POST /api/login
+GET  /api/dashboard
+```
+
+---
+
+# Upcoming Features
+
+* Complete API integration
+* Role-based routing (Admin/Doctor)
+* Protected routes
+* Dynamic dashboard charts
+* Patient management
+* Medical record management
+* AI prediction integration
+* Notifications
+* Profile management
+* Settings persistence
+* Responsive improvements
+
+---
+
+# Known Limitations
+
+* Several pages still use mock data.
+* Charts are currently static.
+* CRUD functionality is not yet implemented.
+* Role-based dashboard rendering is under development.
+* Error handling and validation are being improved.
+
+---
+
+# Future Goals
+
+* Fully replace Flask-rendered pages with the React frontend.
+* Connect all modules to REST APIs.
+* Improve security with protected routes and role-based access.
+* Optimize performance and responsiveness.
+* Prepare the application for production deployment.
+
+---
+
+## 👨‍💻 Development Note
+
+This frontend is currently in the **development phase**. While the UI and navigation are largely complete, backend integration is ongoing. Some components display mock data until their corresponding Flask APIs are implemented. The goal is to deliver a fully functional, API-driven EHR interface with separate experiences for administrators, doctors, and healthcare staff.
+
