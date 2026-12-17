@@ -51,12 +51,12 @@ export const ConfidenceGauge: React.FC<ConfidenceGaugeProps> = ({
   const currentColor = getColor(value);
 
   return (
-    <div className={cn('flex flex-col items-center justify-center relative', className)}>
+    <div className={cn('flex flex-col items-center justify-center relative w-full max-w-full', className)}>
       <svg
         width={size}
         height={size / 2 + 25}
         viewBox={`0 0 ${size} ${size / 2 + 25}`}
-        className="overflow-visible"
+        className="overflow-visible max-w-full h-auto"
       >
         <defs>
           <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">

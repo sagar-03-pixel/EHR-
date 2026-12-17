@@ -11,6 +11,27 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    open: false
+    open: false,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:5000',
+        changeOrigin: true,
+        secure: false,
+      }
+    }
+  },
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'chart-vendor': ['chart.js', 'react-chartjs-2'],
+          'motion-vendor': ['framer-motion'],
+          'ui-vendor': ['lucide-react', 'sonner', 'react-hook-form', 'zod'],
+        }
+      }
+    }
   }
 });

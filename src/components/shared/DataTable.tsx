@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -47,8 +47,8 @@ export function DataTable<T extends { id: string | number }>({
   const sortedData = React.useMemo(() => {
     if (!sortKey) return data;
     return [...data].sort((a: any, b: any) => {
-      const valA = a[sortKey];
-      const valB = b[sortKey];
+      const valA = a[sortKey] ?? '';
+      const valB = b[sortKey] ?? '';
       if (valA < valB) return sortDirection === 'asc' ? -1 : 1;
       if (valA > valB) return sortDirection === 'asc' ? 1 : -1;
       return 0;
@@ -56,6 +56,13 @@ export function DataTable<T extends { id: string | number }>({
   }, [data, sortKey, sortDirection]);
 
   const totalPages = Math.ceil(sortedData.length / pageSize) || 1;
+
+  useEffect(() => {
+    if (currentPage > totalPages) {
+      setCurrentPage(1);
+    }
+  }, [totalPages, currentPage]);
+
   const paginatedData = sortedData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   return (
@@ -69,7 +76,7 @@ export function DataTable<T extends { id: string | number }>({
                   key={col.key}
                   onClick={() => col.sortable && handleSort(col.key)}
                   className={cn(
-                    'px-6 py-3.5 select-none',
+                    'px-4 sm:px-6 py-3.5 select-none whitespace-nowrap',
                     col.sortable && 'cursor-pointer hover:text-primary-500 transition-colors',
                     col.className
                   )}
@@ -96,7 +103,7 @@ export function DataTable<T extends { id: string | number }>({
                 <motion.tr
                   key={item.id}
                   onClick={() => onRowClick && onRowClick(item)}
-                  whileHover={{ x: 3 }}
+                  whileHover={{ x: 2 }}
                   transition={{ duration: 0.15 }}
                   className={cn(
                     'transition-colors hover:bg-primary-50/50 dark:hover:bg-primary-950/20',
@@ -104,7 +111,7 @@ export function DataTable<T extends { id: string | number }>({
                   )}
                 >
                   {columns.map((col) => (
-                    <td key={col.key} className={cn('px-6 py-4 text-text-primary dark:text-text-primary-dark', col.className)}>
+                    <td key={col.key} className={cn('px-4 sm:px-6 py-4 text-text-primary dark:text-text-primary-dark', col.className)}>
                       {col.render ? col.render(item) : (item as any)[col.key]}
                     </td>
                   ))}
@@ -116,15 +123,17 @@ export function DataTable<T extends { id: string | number }>({
       </div>
 
       {/* Pagination Footer */}
-      <div className="px-6 py-3.5 bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark flex items-center justify-between text-xs text-text-secondary dark:text-text-secondary-dark">
+      <div className="px-4 sm:px-6 py-3.5 bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-text-secondary dark:text-text-secondary-dark">
         <span>
-          Showing {Math.min((currentPage - 1) * pageSize + 1, sortedData.length)} to{' '}
-          {Math.min(currentPage * pageSize, sortedData.length)} of {sortedData.length} entries
+          {sortedData.length === 0
+            ? 'Showing 0 entries'
+            : `Showing ${(currentPage - 1) * pageSize + 1} to ${Math.min(currentPage * pageSize, sortedData.length)} of ${sortedData.length} entries`}
         </span>
         <div className="flex items-center gap-1">
           <button
             onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
             disabled={currentPage === 1}
+            aria-label="Previous page"
             className="p-1.5 rounded-lg border border-border dark:border-border-dark hover:bg-background dark:hover:bg-background-dark disabled:opacity-40 transition-colors"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -135,6 +144,7 @@ export function DataTable<T extends { id: string | number }>({
           <button
             onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
             disabled={currentPage === totalPages}
+            aria-label="Next page"
             className="p-1.5 rounded-lg border border-border dark:border-border-dark hover:bg-background dark:hover:bg-background-dark disabled:opacity-40 transition-colors"
           >
             <ChevronRight className="w-4 h-4" />

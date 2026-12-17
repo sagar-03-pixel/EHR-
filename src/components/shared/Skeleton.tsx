@@ -1,8 +1,10 @@
 import React from 'react';
 import { cn } from '@/lib/utils';
 
-export const Skeleton: React.FC<{ className?: string }> = ({ className }) => (
-  <div className={cn('animate-pulse bg-border/60 dark:bg-border-dark/60 rounded-lg', className)} />
+const CHART_BAR_HEIGHTS = [35, 62, 48, 82, 55, 74, 42, 88];
+
+export const Skeleton: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, ...props }) => (
+  <div className={cn('animate-pulse bg-border/60 dark:bg-border-dark/60 rounded-lg', className)} {...props} />
 );
 
 export const CardSkeleton: React.FC = () => (
@@ -27,14 +29,14 @@ export const TableRowSkeleton: React.FC<{ columns?: number }> = ({ columns = 5 }
 );
 
 export const ChartSkeleton: React.FC<{ height?: string }> = ({ height = 'h-64' }) => (
-  <div className={cn('bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-2xl p-6 shadow-soft space-y-4', height)}>
-    <div className="flex justify-between items-center">
+  <div className={cn('bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-2xl p-6 shadow-soft flex flex-col', height)}>
+    <div className="flex justify-between items-center mb-4">
       <Skeleton className="h-5 w-40" />
       <Skeleton className="h-8 w-24 rounded-lg" />
     </div>
-    <div className="w-full h-full flex items-end gap-3 pt-6">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <Skeleton key={i} className="flex-1" style={{ height: `${Math.max(20, Math.floor(Math.random() * 90))}%` }} />
+    <div className="w-full flex-1 flex items-end gap-3 pt-4">
+      {CHART_BAR_HEIGHTS.map((pct, i) => (
+        <Skeleton key={i} className="flex-1" style={{ height: `${pct}%` }} />
       ))}
     </div>
   </div>
