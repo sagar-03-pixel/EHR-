@@ -91,14 +91,7 @@ def create_app(config_name=None):
             return send_from_directory(assets_dir, filename)
         return ('Not Found', 404)
 
-    # Auto-initialize tables and seed default data on first boot (non-testing)
-    if not app.config.get('TESTING'):
-        with app.app_context():
-            db.create_all()
-            from models import User
-            if User.query.count() == 0:
-                from services.seed_service import seed_database
-                seed_database()
+
 
     # CLI Commands
     @app.cli.command("seed-db")
@@ -118,9 +111,11 @@ def create_app(config_name=None):
 
     return app
 
+# Vercel production entry point
+app = create_app('production')
+
 
 if __name__ == '__main__':
-    app = create_app()
     port = int(os.environ.get('PORT', 5000))
-    debug = os.environ.get('FLASK_DEBUG', 'true').lower() == 'true'
+    debug = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
     app.run(host='0.0.0.0', port=port, debug=debug)
